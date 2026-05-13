@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Bri ❤️</title>
+    <style>
+        :root {
+            --acento: #ff6b81;
+            --dorado: #fbc531;
+            --texto-claro: #ffffff;
+            --texto-oscuro: #2f3640;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0c2a; 
+            color: var(--texto-claro);
+            overflow-x: hidden;
+            transition: background-color 2s ease-in-out, color 2s ease-in-out;
+        }
+
+        .cristal {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ACTO 1: INICIO --- */
+        #pantalla-inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            transition: opacity 0.8s ease;
+        }
+
+        .titulo-inicio {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            padding: 0 20px;
+        }
+
+        .btn-universal {
+            padding: 15px 40px;
+            background: rgba(255, 107, 129, 0.2);
+            border: 1px solid var(--acento);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+
+        .btn-universal:hover {
+            background: var(--acento);
+            box-shadow: 0 0 25px var(--acento);
+            transform: translateY(-3px);
+        }
+
+        /* --- ACTO 2: LOS CANDADOS --- */
+        #seccion-maldicion {
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .contador-candados {
+            position: absolute;
+            top: 30px;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        .acertijo-box {
+            text-align: center;
+            max-width: 500px;
+            width: 85%;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sello-icono {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            transition: 0.8s all;
+        }
+
+        .pregunta-texto {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        #contenedor-respuesta {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="date"] {
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            outline: none;
+            width: 70%;
+            color-scheme: dark;
+        }
+
+        /* --- ACTO 3: MENSAJE INTERMEDIO --- */
+        #contenedor-mensaje-exito {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s forwards;
+        }
+
+        .mensaje-intermedio {
+            color: var(--dorado);
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* --- ACTO FINAL --- */
+        #contenido-final {
+            display: none;
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .titulo-epico {
+            font-size: 3rem;
+            margin-bottom: 40vh;
+            color: var(--acento);
+            font-weight: 300;
+        }
+
+        .mensaje-final {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1.5s all ease;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            padding: 50px;
+            color: var(--texto-oscuro);
+        }
+
+        .mensaje-final.visible {
+            opacity: 1;
+            transform: translateY(0);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .error-shake { animation: shake 0.5s both; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop>
+        <source src="cancion04.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="pantalla-inicio">
+        <h1 class="titulo-inicio">Hay personas que traen luz a la oscuridad...</h1>
+        <button class="btn-universal" onclick="iniciarExperiencia()">Comenzar</button>
+    </div>
+
+    <div id="seccion-maldicion">
+        <div class="contador-candados">Recuerdo <span id="num-candado">1</span> de 6</div>
+        
+        <div class="acertijo-box cristal">
+            <div id="sello" class="sello-icono">🔒</div>
+            
+            <!-- Contenedor de la Pregunta -->
+            <div id="contenedor-pregunta">
+                <p id="pregunta" class="pregunta-texto"></p>
+                <div id="contenedor-respuesta">
+                    <input type="date" id="fecha-input">
+                    <button class="btn-universal" style="font-size: 0.9rem;" onclick="verificarCandado()">Desbloquear</button>
+                </div>
+            </div>
+
+            <!-- Contenedor del Mensaje tras acertar -->
+            <div id="contenedor-mensaje-exito">
+                <p id="mensaje-texto" class="mensaje-intermedio"></p>
+                <button class="btn-universal" style="font-size: 0.9rem; border-color: var(--dorado);" onclick="siguienteNivel()">Continuar viaje</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenido-final">
+        <h1 class="titulo-epico">Eres aquella que rompió mi maldición!</h1>
+        <div class="mensaje-final cristal" id="carta">
+            <h2 style="color: var(--acento);">Felices 4 meses mi chiquita ❤️</h2>
+            <p>
+                Mi amor eres tu aquella que a podido romper mi maldición, la maldición a la cual le tenia tanto miedo. 
+                Que maldición?, Aquella a la cual le tenia tanto miedo de que ocurriera, ya que anteriormente nunca llegue a superar esos 4 meses, 
+                pero bueno, creo que la vida jugo a mi favor, ya que lo hizo para asi poder hacer que tu fueras mi futuro.
+                Ahora puedo decir que soy muy feliz con la persona a quien amo.
+                Por ti y para ti siempre mi amorcito, te amo hoy y te amare siempre, y eso nada ni nadie lo cambiara.
+            </p>
+            <p>Gracias por ser mi luz de cada día.</p>
+            <p><strong>Te amo infinitamente ❤.</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const musica = document.getElementById('musica');
+
+        const coloresProgreso = [
+            "#0b0c2a", // Nivel 1
+            "#1b183a", // Nivel 2
+            "#3b2047", // Nivel 3
+            "#5e2a4f", // Nivel 4
+            "#9b4d61", // Nivel 5
+            "#d18288", // Nivel 6
+            "#fff0f3"  // Final
+        ];
+        
+        const candadosData = [
+            {
+                pregunta: "El día en que tu propia historia empezo",
+                fecha: "2002-03-30",
+                mensaje: "un pequeño secreto!, siempre me cuestiono y trato de hacer lo posible para hacerte sentir bien, todo esto por el miedo de que alguna de mis acciones llegue a arruinar lo nuestro y perderte 💔."
+            },
+            {
+                pregunta: "La clave es mi fecha mi amor 🗝",
+                fecha: "2005-12-08",
+                mensaje: "Cuando te conocí pensé que serias una amistad mas como las que ya había formado atreves del juego, y vaya que no pude estar mas equivocado, agradezco a la vida ya que al final decidió que compartamos nuestros caminos 💗"
+            },
+            {
+                pregunta: "El inicio de todo: ¿Recuerdas el día en que nuestra historia comenzó oficialmente?",
+                fecha: "2025-12-12",
+                mensaje: "Luego de altos y bajos, después de descubrir que ya te habías vuelto una parte importante de mi vida, luego de ver que ya no podía seguir sin ti, aquel día donde todo cambio nuestro 12/12 mi amor 💞"
+            },
+            {
+                pregunta: "La distancia termino!",
+                fecha: "2026-04-05",
+                mensaje: "Eres aquello que ni en mis mas locos sueños creí tener, una relación como la nuestra se me hacia difícil, pero contigo nada me es difícil, tuve miedo pero al final descubrí ese mismo día que el miedo solo es un grano de arena en el desierto de nuestro amor 💝"
+            },
+            {
+                pregunta: "Un hasta luego, pero no un adios!, la distancia volvio...",
+                fecha: "2026-04-10",
+                mensaje: "Luego de aquel día, se me hizo muy difícil creer que solo estuvimos unos días juntos, mi mente y mi corazón decían que había pasado toda una vida contigo y eso me demostró ese gran lazo que tengo contigo mi chiquita  💌"
+            },
+            {
+                pregunta: "El presente: nuestro ultimo dia, el dia de nuestro cuarto mes",
+                fecha: "2026-05-12",
+                mensaje: "Acabas de llegar al final de esta aventura mi amor, aunque bueno aun queda algo que quiero decirte asi que sin mas te dejo seguir mi chiquita hermosa ❣"
+            }
+        ];
+
+        let nivelActual = 0;
+
+        function iniciarExperiencia() {
+            document.getElementById('pantalla-inicio').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('pantalla-inicio').style.display = 'none';
+                document.getElementById('seccion-maldicion').style.display = 'flex';
+                cargarCandado();
+            }, 800);
+            musica.play();
+        }
+
+        function cargarCandado() {
+            document.getElementById('num-candado').innerText = nivelActual + 1;
+            document.getElementById('pregunta').innerText = candadosData[nivelActual].pregunta;
+            document.getElementById('fecha-input').value = "";
+            document.getElementById('sello').innerHTML = '🔒';
+            document.getElementById('sello').style.transform = "scale(1)";
+            
+            // UI
+            document.getElementById('contenedor-pregunta').style.display = 'block';
+            document.getElementById('contenedor-mensaje-exito').style.display = 'none';
+            
+            document.body.style.backgroundColor = coloresProgreso[nivelActual];
+        }
+
+        function verificarCandado() {
+            const fechaIngresada = document.getElementById('fecha-input').value;
+            const sello = document.getElementById('sello');
+
+            if (fechaIngresada === candadosData[nivelActual].fecha) {
+                // EXITO
+                sello.innerHTML = '🔓';
+                sello.style.transform = "scale(1.2)";
+                
+                document.getElementById('contenedor-pregunta').style.display = 'none';
+                document.getElementById('mensaje-texto').innerText = candadosData[nivelActual].mensaje;
+                document.getElementById('contenedor-mensaje-exito').style.display = 'flex';
+                
+            } else {
+                // ERROR
+                sello.classList.add('error-shake');
+                setTimeout(() => sello.classList.remove('error-shake'), 500);
+            }
+        }
+
+        function siguienteNivel() {
+            nivelActual++;
+            if (nivelActual < candadosData.length) {
+                cargarCandado();
+            } else {
+                liberarMaldicionFinal();
+            }
+        }
+
+        function liberarMaldicionFinal() {
+            document.body.style.backgroundColor = coloresProgreso[coloresProgreso.length - 1];
+            document.body.style.color = "var(--texto-oscuro)"; 
+            document.getElementById('seccion-maldicion').style.display = 'none';
+            document.getElementById('contenido-final').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('scroll', () => {
+            const carta = document.getElementById('carta');
+            if (carta) {
+                const posicion = carta.getBoundingClientRect().top;
+                if (posicion < window.innerHeight / 1.2) {
+                    carta.classList.add('visible');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
